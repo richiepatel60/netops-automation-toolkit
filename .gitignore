@@ -38,6 +38,8 @@ output/
 # IDE / editor
 .idea/
 *.swp
+.vscode
+
 
 # OS
 .DS_Store

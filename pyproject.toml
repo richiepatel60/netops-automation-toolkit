@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netops-toolkit"
+version = "0.1.0"
+description = "CLI-based Network Operations Automation Toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    "typer[all]",
+    "rich",
+    "pyyaml"
+]
+
+[project.scripts]
+netops = "netops.main:app"

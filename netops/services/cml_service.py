@@ -17,4 +17,9 @@ def discover_lab(config=None, inventory=None) -> dict:
 
     client = get_client(config)
     lab = find_lab(client, lab_name)
-    return {"lab_name": lab_name, "lab_id": lab.id, "nodes": get_nodes(lab)}
+    # Sync so node details are populated before we read them.
+    try:
+        lab.sync()
+    except Exception:  # noqa: BLE001 - sync is best-effort; discovery still works
+        pass
+    return {"lab_name": lab.title, "lab_id": lab.id, "nodes": get_nodes(lab)}

@@ -25,15 +25,18 @@ def get_client(config: CMLConfig):
 
 
 def find_lab(client, lab_name: str):
-    """Return the lab whose title matches ``lab_name``.
+    """Return the lab whose title or id matches ``lab_name``.
+
+    Uses ``show_all=True`` so labs are found regardless of which user owns
+    them (needed on shared/admin controllers).
 
     Raises:
-        LookupError: if no lab with that title exists.
+        LookupError: if no matching lab exists.
     """
-    for lab in client.all_labs():
-        if lab.title == lab_name:
+    for lab in client.all_labs(show_all=True):
+        if lab.title == lab_name or lab.id == lab_name:
             return lab
-    raise LookupError(f"No CML lab titled '{lab_name}' was found.")
+    raise LookupError(f"No CML lab matching '{lab_name}' (by title or id) was found.")
 
 
 def get_nodes(lab) -> list[dict]:

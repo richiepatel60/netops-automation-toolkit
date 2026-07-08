@@ -31,12 +31,12 @@ def backup_all(
     config = config or load_config()
     inventory = inventory or load_inventory()
     info = discover(config, inventory)
-    lab_id = info["lab_id"]
+    lab_title = info["lab_name"]
 
     saved = []
     for dev in get_devices(inventory):
         label = dev["label"]
-        with session_factory(config, lab_id, label) as connection:
+        with session_factory(config, lab_title, label) as connection:
             running = connection.send_command(BACKUP_COMMAND)
         saved.append({"label": label, "path": save_config(backup_dir, label, running)})
 

@@ -9,9 +9,9 @@ from netops.utils.config import CMLConfig
 
 
 @contextmanager
-def console_session(config: CMLConfig, lab_id: str, node_label: str) -> Iterator:
+def console_session(config: CMLConfig, lab_title: str, node_label: str) -> Iterator:
     """Yield an IOS console session and always disconnect afterwards."""
-    connection = open_console(config, lab_id, node_label)
+    connection = open_console(config, lab_title, node_label)
     try:
         yield connection
     finally:

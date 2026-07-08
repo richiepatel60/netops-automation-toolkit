@@ -14,7 +14,15 @@ def _normalize_url(host: str) -> str:
 def get_client(config: CMLConfig):
     """Authenticate to the CML controller and return a ClientLibrary."""
     # Imported lazily so unit tests and non-CML commands don't require the SDK.
+    import logging
+
     from virl2_client import ClientLibrary
+
+    # The SDK logs "SSL Verification disabled" on every call when verification is
+    # off (expected for lab controllers with self-signed certs); quiet it so it
+    # doesn't surface as an error banner in shells.
+    if not config.verify_ssl:
+        logging.getLogger("virl2_client").setLevel(logging.ERROR)
 
     return ClientLibrary(
         url=_normalize_url(config.host),

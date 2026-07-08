@@ -1,0 +1,19 @@
+"""`netops report` command: generate an HTML health report."""
+from __future__ import annotations
+
+import typer
+from rich.console import Console
+
+from netops.services.report_service import generate
+
+console = Console()
+
+
+def run() -> None:
+    try:
+        path = generate()
+    except Exception as exc:  # noqa: BLE001 - surface any failure to the user
+        console.print(f"[red]\u2717 Report generation failed:[/red] {exc}")
+        raise typer.Exit(code=1)
+
+    console.print(f"[green]\u2713 Report written:[/green] {path}")

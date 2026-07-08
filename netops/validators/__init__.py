@@ -5,9 +5,9 @@ from netops.validators import cdp, interfaces, ospf, stp, trunk, vlan
 from netops.validators.base import Result, Status
 
 # Validators that apply to every device role.
-_COMMON = [interfaces, cdp]
+_COMMON = [cdp]
 _BY_ROLE = {
-    "router": [ospf],
+    "router": [interfaces, ospf],
     "switch": [vlan, trunk, stp],
 }
 

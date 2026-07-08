@@ -4,6 +4,8 @@ from __future__ import annotations
 from netops.validators.base import Result, Status, get_parsed
 
 CATEGORY = "VLANs"
+# Default FDDI/token-ring VLANs are always "act/unsup"; not user-relevant.
+RESERVED_VLANS = {"1002", "1003", "1004", "1005"}
 
 
 def validate(collected: dict) -> list[Result]:
@@ -12,9 +14,13 @@ def validate(collected: dict) -> list[Result]:
         return [Result(CATEGORY, "vlans", Status.WARN, "No VLAN data collected.")]
 
     results: list[Result] = []
+    counted = 0
     for row in rows:
+        vid = str(row.get("vlan_id", "?"))
+        if vid in RESERVED_VLANS:
+            continue
+        counted += 1
         status = (row.get("status") or "").lower()
-        vid = row.get("vlan_id", "?")
         name = row.get("vlan_name", "")
         if status != "active":
             results.append(
@@ -28,6 +34,6 @@ def validate(collected: dict) -> list[Result]:
 
     if not results:
         results.append(
-            Result(CATEGORY, "vlans", Status.PASS, f"{len(rows)} VLAN(s) active.")
+            Result(CATEGORY, "vlans", Status.PASS, f"{counted} VLAN(s) active.")
         )
     return results

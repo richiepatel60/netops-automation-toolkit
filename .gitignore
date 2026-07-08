@@ -25,6 +25,7 @@ htmlcov/
 # Secrets & local config (keep credentials OUT of Git)
 .env
 .env.*
+!.env.example
 *.local
 secrets.yaml
 secrets.yml
@@ -33,6 +34,7 @@ secrets.yml
 *.log
 logs/
 output/
+backups/*.cfg
 *.pcap
 
 # IDE / editor

@@ -1,14 +1,13 @@
-devices:
-  - hostname: R1
-    ip: 192.168.1.10
-    username: cisco
-    password: cisco
-    device_type: cisco_ios
-    role: router
+# Lab selection and device roles.
+# CML controller credentials live in .env (see .env.example), NOT here.
+lab:
 
-  - hostname: SW1
-    ip: 192.168.1.20
-    username: cisco
-    password: cisco
-    device_type: cisco_ios
-    role: switch
+  name: InterVlan
+
+devices:
+
+- label: R1
+  role: router
+
+- label: SW1
+  role: switch

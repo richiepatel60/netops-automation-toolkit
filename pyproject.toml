@@ -10,10 +10,27 @@ readme = "README.md"
 requires-python = ">=3.10"
 
 dependencies = [
-    "typer[all]",
+    "typer",
     "rich",
-    "pyyaml"
+    "pyyaml",
+    "python-dotenv",
+    "netmiko",
+    "virl2-client",
+    "jinja2",
+    "ntc-templates",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest"]
 
 [project.scripts]
 netops = "netops.main:app"
+
+[tool.setuptools.packages.find]
+include = ["netops*"]
+
+[tool.setuptools.package-data]
+"netops.reports" = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

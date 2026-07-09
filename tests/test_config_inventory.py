@@ -1,7 +1,7 @@
 """Tests for configuration and inventory loading."""
 import pytest
 
-from netops.inventory.loader import get_devices, get_lab_name, load_inventory
+from netops.inventory.loader import get_devices, get_lab_name, load_inventory, set_lab_name
 from netops.utils.config import CMLConfig, load_config
 
 
@@ -36,6 +36,18 @@ def test_get_lab_name_missing(tmp_path):
     data = {"devices": [{"label": "R1", "role": "router"}]}
     with pytest.raises(ValueError):
         get_lab_name(data)
+
+
+def test_set_lab_name_updates_and_preserves_devices(tmp_path):
+    path = _write_inventory(
+        tmp_path,
+        '# a comment\nlab:\n  name: "Old"\ndevices:\n  - label: SW1\n    role: switch\n',
+    )
+    set_lab_name("New Lab", path)
+    data = load_inventory(path)
+    assert get_lab_name(data) == "New Lab"
+    assert get_devices(data)[0]["label"] == "SW1"
+    assert "# a comment" in path.read_text(encoding="utf-8")
 
 
 def test_load_config_ok(monkeypatch):

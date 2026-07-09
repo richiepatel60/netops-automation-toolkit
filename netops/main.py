@@ -41,9 +41,13 @@ def connect():
 
 
 @app.command()
-def labs():
-    """List all labs available on the CML controller."""
-    labs_cmd.run()
+def labs(
+    select: bool = typer.Option(
+        False, "--select", "-s", help="Interactively pick a lab and save it to inventory.yaml."
+    )
+):
+    """List labs on the controller; optionally select one to use."""
+    labs_cmd.run(select=select)
 
 
 @app.command()
@@ -65,9 +69,13 @@ def backup():
 
 
 @app.command()
-def report():
+def report(
+    open_: bool = typer.Option(
+        False, "--open", help="Open the report in your browser after generating."
+    )
+):
     """Generate an HTML health report under output/."""
-    report_cmd.run()
+    report_cmd.run(open_report=open_)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """Load and validate the YAML inventory (lab name + devices)."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import yaml
@@ -34,3 +35,17 @@ def get_lab_name(data: dict) -> str:
 def get_devices(data: dict) -> list[dict]:
     """Return the list of device dicts from the inventory."""
     return data.get("devices", [])
+
+
+def set_lab_name(new_name: str, file_path: str | Path = DEFAULT_INVENTORY) -> None:
+    """Update ``lab.name`` in the inventory file, preserving comments and layout."""
+    path = Path(file_path)
+    text = path.read_text(encoding="utf-8")
+
+    def _replace(match):
+        return f'{match.group(1)} "{new_name}"'
+
+    new_text, count = re.subn(r"(?m)^(\s*name:).*$", _replace, text, count=1)
+    if count == 0:
+        raise ValueError("Could not find 'lab.name' in the inventory to update.")
+    path.write_text(new_text, encoding="utf-8")

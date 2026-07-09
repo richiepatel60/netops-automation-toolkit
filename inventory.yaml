@@ -1,13 +1,16 @@
 # Lab selection and device roles.
 # CML controller credentials live in .env (see .env.example), NOT here.
 lab:
+  name: "L2 Campus"
 
-  name: InterVlan
-
+# Switches are collected/validated. PCs (PC1-PC6) are endpoints and are not
+# collected (they have no IOS console), though `netops connect` still lists them.
 devices:
-
-- label: R1
-  role: router
-
-- label: SW1
-  role: switch
+  - label: SW1
+    role: switch
+  - label: SW2
+    role: switch
+  - label: SW3
+    role: switch
+  - label: SW4
+    role: switch

@@ -21,6 +21,7 @@ from netops.commands import backup as backup_cmd
 from netops.commands import collect as collect_cmd
 from netops.commands import connect as connect_cmd
 from netops.commands import inventory as inventory_cmd
+from netops.commands import labs as labs_cmd
 from netops.commands import report as report_cmd
 from netops.commands import validate as validate_cmd
 
@@ -37,6 +38,12 @@ def inventory():
 def connect():
     """Connect to CML and list the lab's devices."""
     connect_cmd.run()
+
+
+@app.command()
+def labs():
+    """List all labs available on the CML controller."""
+    labs_cmd.run()
 
 
 @app.command()

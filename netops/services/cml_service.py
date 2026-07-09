@@ -23,3 +23,32 @@ def discover_lab(config=None, inventory=None) -> dict:
     except Exception:  # noqa: BLE001 - sync is best-effort; discovery still works
         pass
     return {"lab_name": lab.title, "lab_id": lab.id, "nodes": get_nodes(lab)}
+
+
+def _lab_state(lab):
+    st = getattr(lab, "state", None)
+    return st() if callable(st) else st
+
+
+def list_labs(config=None, client=None) -> list[dict]:
+    """Return a summary of every lab on the controller.
+
+    Each item: ``{"title", "lab_id", "state", "nodes"}``.
+    """
+    if client is None:
+        client = get_client(config or load_config())
+    labs = []
+    for lab in client.all_labs(show_all=True):
+        try:
+            lab.sync()
+        except Exception:  # noqa: BLE001 - node count is best-effort
+            pass
+        labs.append(
+            {
+                "title": lab.title,
+                "lab_id": lab.id,
+                "state": _lab_state(lab),
+                "nodes": len(lab.nodes()),
+            }
+        )
+    return labs

@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from netops.services.backup_service import backup_all, save_config
+from netops.services.cml_service import list_labs
 from netops.services.collector_service import collect_all, save_raw_outputs
 from netops.services.report_service import build_context, generate
 from netops.services.validator_service import validate_collection
@@ -119,3 +120,35 @@ def test_build_context_counts_fail_as_critical():
     context = build_context(validation)
     assert context["summary"]["FAIL"] == 1
     assert context["summary"]["overall"] == "CRITICAL"
+
+
+class FakeLab:
+    def __init__(self, title, lab_id, state, node_count):
+        self.title = title
+        self.id = lab_id
+        self.state = state
+        self._nodes = list(range(node_count))
+
+    def sync(self):
+        pass
+
+    def nodes(self):
+        return self._nodes
+
+
+class FakeClient:
+    def __init__(self, labs):
+        self._labs = labs
+
+    def all_labs(self, show_all=False):
+        return self._labs
+
+
+def test_list_labs():
+    client = FakeClient([
+        FakeLab("L2 Campus", "id1", "STARTED", 10),
+        FakeLab("InterVlan", "id2", "DEFINED_ON_CORE", 2),
+    ])
+    result = list_labs(client=client)
+    assert result[0] == {"title": "L2 Campus", "lab_id": "id1", "state": "STARTED", "nodes": 10}
+    assert result[1]["nodes"] == 2
